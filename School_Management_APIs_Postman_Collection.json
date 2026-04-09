@@ -1,0 +1,143 @@
+{
+    "info": {
+        "_postman_id": "c0dcafb5-74b0-466d-a77b-3b3b4f9810bb",
+        "name": "School Management APIs",
+        "description": "APIs to add schools and list them by proximity.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Add School",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Greenwood High\",\n    \"address\": \"123 Education Lane, Tech City\",\n    \"latitude\": 12.9716,\n    \"longitude\": 77.5946\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/addSchool",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "addSchool"
+                    ]
+                },
+                "description": "Adds a new school to the database."
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Greenwood High\",\n    \"address\": \"123 Education Lane, Tech City\",\n    \"latitude\": 12.9716,\n    \"longitude\": 77.5946\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/addSchool",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "addSchool"
+                            ]
+                        }
+                    },
+                    "status": "Created",
+                    "code": 201,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "cookie": [],
+                    "body": "{\n    \"message\": \"School added successfully\",\n    \"schoolId\": 1\n}"
+                }
+            ]
+        },
+        {
+            "name": "List Schools",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/listSchools?latitude=12.9352&longitude=77.6245",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "listSchools"
+                    ],
+                    "query": [
+                        {
+                            "key": "latitude",
+                            "value": "12.9352",
+                            "description": "User's latitude"
+                        },
+                        {
+                            "key": "longitude",
+                            "value": "77.6245",
+                            "description": "User's longitude"
+                        }
+                    ]
+                },
+                "description": "Lists all schools sorted by distance from the user's provided coordinates."
+            },
+            "response": [
+                {
+                    "name": "Success",
+                    "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/listSchools?latitude=12.9352&longitude=77.6245",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "listSchools"
+                            ],
+                            "query": [
+                                {
+                                    "key": "latitude",
+                                    "value": "12.9352"
+                                },
+                                {
+                                    "key": "longitude",
+                                    "value": "77.6245"
+                                }
+                            ]
+                        }
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "_postman_previewlanguage": "json",
+                    "header": [],
+                    "cookie": [],
+                    "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Greenwood High\",\n        \"address\": \"123 Education Lane, Tech City\",\n        \"latitude\": 12.9716,\n        \"longitude\": 77.5946,\n        \"distance\": 5.23\n    }\n]"
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000"
+        }
+    ]
+}

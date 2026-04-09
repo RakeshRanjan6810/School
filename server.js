@@ -1,0 +1,9 @@
+require('dotenv').config();
+const app = require('./src/app');
+const initDb = require('./src/config/db');
+
+const PORT = process.env.PORT || 3000;
+
+initDb().then(() => {
+    app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+});
